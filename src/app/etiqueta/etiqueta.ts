@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { DialogModule } from 'primeng/dialog';
@@ -11,6 +13,7 @@ import { DialogModule } from 'primeng/dialog';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Etiqueta {
+  private readonly http = inject(HttpClient);
   private readonly today = new Date();
   readonly isDialogVisible = signal(false);
 
@@ -45,7 +48,14 @@ export class Etiqueta {
   }
 
   printEtiqueta(): void {
-    window.print();
+    this.http
+      .post('http://localhost:3000/etiqueta', { valor: this.etiquetaCode })
+      .subscribe({
+        next: () => this.isDialogVisible.set(false),
+        error: (error: unknown) => {
+          console.error('Error al enviar etiquetaCode', error);
+        },
+      });
   }
 
 }
