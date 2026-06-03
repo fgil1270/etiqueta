@@ -1,0 +1,50 @@
+<p-card>
+  <div class="etiqueta-layout" aria-label="Datos de etiqueta">
+    <div class="etiqueta-header">
+      <div class="fecha-box">{{ dateDisplay }}</div>
+      <div class="year-title">{{ fullYearDisplay }}</div>
+      <div class="header-spacer" aria-hidden="true"></div>
+    </div>
+  </div>
+
+</p-card>
+
+<div class="actions-row">
+  <button pButton type="button" label="Generar" [disabled]="isLoading()" (click)="openModal()"></button>
+</div>
+
+<p-dialog [modal]="true" [draggable]="false" [resizable]="false" [visible]="isDialogVisible()"
+  (visibleChange)="isDialogVisible.set($event)">
+  <div class="modal-content">
+    <p-card>
+      <div class="etiqueta-layout" aria-label="Datos de etiqueta modal">
+        <div class="inputs-row">
+          <div class="input-item">
+            <label for="data-matrix-input">Data Matrix</label>
+            <input id="data-matrix-input" type="text" [(ngModel)]="dataMatrixInput" />
+          </div>
+          <div class="input-item">
+            <label for="code-input">Code</label>
+            <input id="code-input" type="text" maxlength="8" [(ngModel)]="codeInput" readonly />
+          </div>
+        </div>
+        <div class="etiqueta-body">
+          <div class="codigo-box">
+            <div class="codigo-title">Etiqueta</div>
+            <div class="codigo-valor">{{ etiquetaCode }} C</div>
+          </div>
+        </div>
+      </div>
+    </p-card>
+
+    <button pButton type="button" label="Imprimir" [disabled]="isLoading()" (click)="printEtiqueta()"></button>
+  </div>
+</p-dialog>
+
+<p-dialog [modal]="true" [closable]="false" [draggable]="false" [resizable]="false" [showHeader]="false"
+  [dismissableMask]="false" [visible]="isLoading()">
+  <div class="loading-modal" role="status" aria-live="polite" aria-label="Cargando">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span class="loading-text">Procesando etiqueta...</span>
+  </div>
+</p-dialog>
