@@ -1,0 +1,87 @@
+<p-card>
+  <div class="etiqueta-layout" aria-label="Datos de etiqueta">
+    <div class="etiqueta-header">
+      <div class="fecha-box">{{ dateDisplay }}</div>
+      <div class="year-title">{{ fullYearDisplay }}</div>
+      <div class="header-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="etiqueta-body">
+      <div class="labels-col">
+        <div class="label-item">
+          <label>Año</label>
+          <span>{{ yearTwoDigits }}</span>
+        </div>
+
+        <div class="label-item">
+          <label>Semana</label>
+          <span>{{ weekTwoDigits }}</span>
+        </div>
+
+        <div class="label-item">
+          <label>Día</label>
+          <span>{{ dayOfWeek }}</span>
+        </div>
+
+        <div class="label-item">
+          <label>Hora</label>
+          <span>{{ hourOfDay }}</span>
+        </div>
+
+        <div class="label-item">
+          <label>Minuto</label>
+          <span>{{ minuteOfHour }}</span>
+        </div>
+      </div>
+
+      <div class="codigo-box">
+        <div class="codigo-title">Etiqueta</div>
+        <div class="codigo-valor">{{ etiquetaCode }}</div>
+      </div>
+
+    </div>
+  </div>
+</p-card>
+
+<div class="actions-row">
+  <button pButton type="button" label="Generar" [disabled]="isLoading()" (click)="printEtiqueta()"></button>
+</div>
+
+<p-dialog [modal]="true" [draggable]="false" [resizable]="false" [visible]="isDialogVisible()"
+  (visibleChange)="isDialogVisible.set($event)">
+  <div class="modal-content">
+    <p-card>
+      <div class="etiqueta-layout" aria-label="Datos de etiqueta modal">
+        <div class="etiqueta-body">
+          <div class="codigo-box">
+            <div class="codigo-title">Etiqueta</div>
+            <div class="codigo-valor">{{ etiquetaCode }}</div>
+          </div>
+        </div>
+      </div>
+    </p-card>
+
+    <button pButton type="button" label="Imprimir" [disabled]="isLoading()" (click)="printEtiqueta()"></button>
+  </div>
+</p-dialog>
+
+<p-dialog [modal]="true" [closable]="false" [draggable]="false" [resizable]="false" [showHeader]="false"
+  [dismissableMask]="false" [visible]="isLoading()">
+  <div class="loading-modal" role="status" aria-live="polite" aria-label="Cargando">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span class="loading-text">Procesando etiqueta...</span>
+  </div>
+</p-dialog>
+
+<p-dialog [modal]="true" [draggable]="false" [resizable]="false" [visible]="isErrorVisible()"
+  (visibleChange)="isErrorVisible.set($event)" header="Error" role="alertdialog" aria-labelledby="error-dialog-title"
+  aria-describedby="error-dialog-desc">
+  <div class="error-modal">
+    <span class="error-icon" aria-hidden="true">&#9888;</span>
+    <p id="error-dialog-desc" class="error-message">{{ errorMessage() }}</p>
+  </div>
+  <ng-template pTemplate="footer">
+    <button pButton type="button" label="Cerrar" (click)="isErrorVisible.set(false)"
+      aria-label="Cerrar diálogo de error"></button>
+  </ng-template>
+</p-dialog>
